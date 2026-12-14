@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PocketPop · 随身听 DIY 工坊</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="boot" role="status" style="position:fixed;inset:0;display:grid;place-items:center;padding:32px;text-align:center;background:#fff5fa;z-index:10;color:#bb4273;font:16px Arial,sans-serif">PocketPop · 正在打开工坊…<noscript>请用 Chrome 或 Edge 打开 PocketPop.html，并允许 JavaScript。</noscript></div>
+<script>
+window.addEventListener('error',function(){
+ var boot=document.getElementById('boot')
+ if(boot)boot.textContent='未能启动。请在新版 Chrome 或 Edge 中打开文件夹里的 PocketPop.html。'
+})
+</script>
+<header>
+ <div class="brand"><canvas width="152" height="152" id="logo"></canvas><b>Pocket<span>Pop</span></b></div>
+ <div class="tag">随身听 DIY 工坊</div>
+ <div class="actions">
+ <button data-do="undo" title="撤销 (Ctrl+Z)" data-icon="undo"></button>
+ <button data-do="redo" title="重做 (Ctrl+Y)" data-icon="redo"></button>
+ <i></i>
+ <button data-do="reset" title="恢复初始设计" data-icon="reset"><span>重置</span></button>
+ <button class="primary" data-do="export" data-icon="download">导出图片</button>
+ </div>
+</header>
+<main>
+ <section id="stage" aria-label="实时预览">
+  <div id="view">
+   <canvas id="deco"></canvas>
+   <canvas id="preview"></canvas>
+  </div>
+  <div class="toolbar">
+   <button data-do="minus" title="缩小预览" data-icon="minus"></button><button id="scale" data-do="fit" title="恢复原始大小">100%</button><button data-do="plus" title="放大预览" data-icon="plus"></button>
+   <i></i><button data-do="rotate" title="旋转机身" data-icon="rotate"></button>
+   <button data-do="fit" title="预览复位" data-icon="fit"></button>
+  </div>
+ </section>
+ <aside>
+  <div id="grip" tabindex="0" role="separator" aria-orientation="horizontal" aria-label="拖动调节预览高度，点按展开或收起" aria-valuemin="25" aria-valuemax="64" aria-valuenow="41"></div><nav></nav>
+  <section id="panel"></section>
+  <footer></footer>
+ </aside>
+</main>
+<dialog><div id="dialogBody"></div></dialog>
+<div id="toast" role="status"></div>
+<script src="paint.js"></script>
+<script src="finish.js"></script>
+<script src="crystals.js"></script>
+<script src="light.js"></script>
+<script src="charms.js"></script>
+<script src="materials.js"></script>
+<script src="earphones.js"></script>
+<script src="assets.js"></script>
+<script src="mobile.js"></script><script src="studio.js"></script>
+</body></html>
+
